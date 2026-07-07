@@ -4,7 +4,7 @@ import json
 import os
 import yaml
 
-from sklearn.feature_extraction.text import CountVectorizer
+from sklearn.feature_extraction.text import TfidfVectorizer
 
 def load_params(params_path):
     max_features=yaml.safe_load(open('params.yaml','r'))['feature_engineering']['max_features']
@@ -24,9 +24,9 @@ def bag_of_words(train_data, test_data):
     y_test=test_data['Emotion'].values
     return X_train, y_train, X_test, y_test
 
-# Apply Bag of words (CountVectorize)
+# Apply tfidf (TfidfVectorize)
 def count_vectorize(X_train, y_train, y_test,X_test, max_features):
-    vectorize=CountVectorizer(max_features=max_features)
+    vectorize=TfidfVectorizer(max_features=max_features)
     X_train_bow=vectorize.fit_transform(X_train)
     X_test_bow=vectorize.transform(X_test)
     train_df=pd.DataFrame(X_train_bow.toarray())
@@ -37,12 +37,12 @@ def count_vectorize(X_train, y_train, y_test,X_test, max_features):
 
 def save_data(data_path, train_df, test_df):
     os.makedirs(data_path, exist_ok=True)
-    train_df.to_csv(os.path.join(data_path, 'train_bow.csv'), index=False)
-    test_df.to_csv(os.path.join(data_path, 'test_bow.csv'), index=False)
+    train_df.to_csv(os.path.join(data_path, 'train_tfidf.csv'), index=False)
+    test_df.to_csv(os.path.join(data_path, 'test_tfidf.csv'), index=False)
 
 
 def main():
-    max_features=load_params('parmas.yaml')
+    max_features=load_params('params.yaml')
     train_data, test_data=load_data('./data/interim/train_processed.csv', './data/interim/test_processed.csv')
     X_train, y_train, X_test, y_test=bag_of_words(train_data, test_data)
     train_df, test_df=count_vectorize(X_train, y_train, y_test,X_test, max_features)

@@ -1,5 +1,7 @@
 # Byte-compiled / optimized / DLL files
 models/
+reprots/
+venv/
 
 
 __pycache__/
